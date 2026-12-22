@@ -10,7 +10,7 @@
 body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#000;color:#fff;font-family:Inter,sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-.card{width:100%;max-width:720px;background:#131313d9;border:1px solid #262626;border-radius:28px;padding:32px 50px 26px;transition:transform .15s ease-out}
+.card{width:100%;max-width:720px;background:#131313;border:1px solid #262626;border-radius:28px;padding:32px 50px 26px;transition:transform .15s ease-out}
 header{display:flex;justify-content:center;align-items:center;gap:20px}
 #avatar{width:118px;height:118px;border-radius:50%;border:3px solid #333;background:#333;overflow:hidden;flex:none}
 img{display:block;max-width:100%}
@@ -22,16 +22,18 @@ small{display:block;color:#888;font-size:12px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .box,.icons a,.pl{background:#1d1d1d;border:1px solid #333;box-shadow:0 6px 16px #0008;transition:transform .2s,background .2s}
 .box{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px}
-.box i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:#262626;border:1px solid #383838;flex:none}
-.box i img{width:100%;height:100%;object-fit:cover}
+.box i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#262626;border:1px solid #383838;flex:none}
+.box i img{width:22px}
 .box b{font-size:18px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#778;margin-right:6px}
 .icons{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin:26px 0 20px}
 .icons a{display:grid;place-items:center;width:52px;height:52px;border-radius:14px}
 .icons img{width:23px;height:23px}
-h2{font:700 15px Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.5px;text-align:center;margin-bottom:22px}
+h2{font:700 15px Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:22px}
 .lists{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.pl{display:block;width:200px;padding:11px;border-radius:16px}
+.pl{width:200px}
+h2{text-align:center}
+.pl{display:block;padding:11px;border-radius:16px}
 .pl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #1db954;background:#fff;margin-bottom:11px}
 .pl b{display:block;font-size:14px;overflow-wrap:anywhere}
 .box:hover,.icons a:hover,.pl:hover{transform:translateY(-3px);background:#262626}
@@ -39,10 +41,18 @@ h2{font:700 15px Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.5p
 #intro{position:fixed;inset:0;background:#000;z-index:3;font-size:20px}
 dialog{margin:auto;width:min(80vw,420px);aspect-ratio:1;border:0;border-radius:50%;overflow:hidden;background:#222}
 dialog::backdrop{background:#000d}
+@media(max-width:600px){.card{padding:24px 16px}h1{font-size:40px}#avatar{width:88px;height:88px}.info,.lists{grid-template-columns:1fr}}
 #bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.5}
-@media(max-width:600px){.card{padding:24px 16px}h1{font-size:40px}#avatar{width:88px;height:88px}.info{grid-template-columns:1fr}}
-@media (pointer:fine){*{cursor:none!important}dialog,dialog *{cursor:pointer!important}}
-@media (pointer:coarse){#cursor{display:none}}
+.card{background:#131313d9}
+@media (pointer:fine){
+  *{cursor:none!important}
+  dialog,dialog *{cursor:pointer!important}
+}
+@media (pointer:coarse){
+  #cursor{display:none}
+}
+.info .box i{overflow:hidden}qqc
+.info .box i img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -50,7 +60,7 @@ dialog::backdrop{background:#000d}
 <button id="intro">click here</button>
 <main class="card">
   <header>
-    <button id="avatar"><img src="site en shi/nahidwin.jpg" alt="Profile avatar"></button>
+        <button id="avatar"><img src="site en shi/nahidwin.jpg" alt="Profile avatar"></button>
     <div>
       <h1>sam<span class="check">✓</span></h1>
       <p class="handle">@sxm4k</p>
@@ -63,7 +73,7 @@ dialog::backdrop{background:#000d}
   </section>
   <nav class="icons" id="icons"></nav>
   <h2>My playlists</h2>
-  <section class="lists">
+    <section class="lists">
     <a class="pl" href="https://open.spotify.com/playlist/6CdnDpOW1jD78HMAAxM11K" target="_blank" rel="noopener"><img src="site en shi/bissacutie.png" alt="onb"><b>onb</b><small>Main</small><small>1 saves</small></a>
     <a class="pl" href="https://open.spotify.com/playlist/1BIlHAkyumYm9I7NhtBtGI" target="_blank" rel="noopener"><img src="site en shi/hmmm.png" alt="hmhmhmmm"><b>hmhmhmmm</b><small>Performative</small><small>4 saves</small></a>
   </section>
@@ -76,7 +86,7 @@ const socials = {
   x: "https://x.com/sxm4k",
   youtube: "https://www.youtube.com/@sxm4k",
   spotify: "https://open.spotify.com/user/316gz4vaatvc25jpjmxwhv4p2yeu",
-  twitch: "https://www.twitch.tv/sxm4k"
+  twitch: "https://www.twitch.tv/sxm4k",
 };
 for (const [name, url] of Object.entries(socials))
   $("icons").innerHTML += `<a href="${url}" target="_blank" rel="noopener" aria-label="${name}"><img src="https://cdn.simpleicons.org/${name}/white" alt=""></a>`;
@@ -90,6 +100,17 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
+$("intro").onclick = () => $("intro").remove();
+$("avatar").onclick = () => $("big").showModal();
+$("big").onclick = () => $("big").close();
+
+const card = document.querySelector(".card");
+addEventListener("pointermove", e => {
+    $("cursor").style.translate = `${e.clientX}px ${e.clientY}px`;
+  if (e.pointerType !== "mouse") return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  card.style.transform = `perspective(1200px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+});
 $("intro").onclick = () => {
   $("intro").remove();
   const v = $("bg");
@@ -97,16 +118,6 @@ $("intro").onclick = () => {
   v.volume = 0.2;
   v.play();
 };
-$("avatar").onclick = () => $("big").showModal();
-$("big").onclick = () => $("big").close();
-
-const card = document.querySelector(".card");
-addEventListener("pointermove", e => {
-  $("cursor").style.translate = `${e.clientX}px ${e.clientY}px`;
-  if (e.pointerType !== "mouse") return;
-  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-  card.style.transform = `perspective(1200px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
-});
 </script>
 </body>
 </html>
