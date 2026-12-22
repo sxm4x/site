@@ -51,7 +51,7 @@ dialog::backdrop{background:#000d}
 @media (pointer:coarse){
   #cursor{display:none}
 }
-.info .box i{overflow:hidden}
+.info .box i{overflow:hidden}qqc
 .info .box i img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
@@ -60,7 +60,7 @@ dialog::backdrop{background:#000d}
 <button id="intro">click here</button>
 <main class="card">
   <header>
-    <button id="avatar"><img src="site en shi/nahidwin.jpg" alt="Profile avatar"></button>
+    <dialog id="big"><img src="site en shi/nahidwin.jpg" alt="Profile avatar enlarged"></dialog>
     <div>
       <h1>sam<span class="check">✓</span></h1>
       <p class="handle">@sxm4k</p>
@@ -75,7 +75,7 @@ dialog::backdrop{background:#000d}
   <h2>My playlists</h2>
   <section class="lists" id="lists"></section>
 </main>
-<dialog id="big"><img src="Icons/ProfilePicture.png" alt="Profile avatar enlarged"></dialog>
+<dialog id="big"><img src="site en shi/nahidwin.jpg" alt="Profile avatar enlarged"></dialog>
 <div id="cursor"></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -90,8 +90,8 @@ for (const [name, url] of Object.entries(socials))
 
 // Zet je covers in de map Icons met deze namen
 const playlists = [
-  ["onb", "Main", 1, "bissacutie.png", "6CdnDpOW1jD78HMAAxM11K?si=9cfe77961d234b72"],
-  ["hmhmhmmm", "R&B", 4, "hmmm.png", "1BIlHAkyumYm9I7NhtBtGI"],
+      ["onb", "Main", 1, "site en shi/bissacutie.png", "6CdnDpOW1jD78HMAAxM11K?si=9cfe77961d234b72"],
+  ["hmhmhmmm", "Performative", 4, "site en shi/hmmm.png", "1BIlHAkyumYm9I7NhtBtGI"],
 ];
 for (const [title, genre, saves, cover, id] of playlists)
   $("lists").innerHTML += `<a class="pl" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener"><img src="${cover}" alt="${title}"><b>${title}</b><small>${genre}</small><small>${saves} saves</small></a>`;
