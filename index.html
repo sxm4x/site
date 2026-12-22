@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam | Socials</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#000;color:#fff;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.card{width:100%;max-width:720px;background:#131313;border:1px solid #262626;border-radius:28px;padding:32px 50px 26px;transition:transform .15s ease-out}
+header{display:flex;justify-content:center;align-items:center;gap:20px}
+#avatar{width:118px;height:118px;border-radius:50%;border:3px solid #333;background:#333;overflow:hidden;flex:none}
+img{display:block;max-width:100%}
+#avatar img,dialog img{width:100%;height:100%;object-fit:cover}
+h1{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1.1}
+.check{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#666;font-size:13px;letter-spacing:0;vertical-align:middle;margin-left:8px}
+.handle{color:#ccc}
+small{display:block;color:#888;font-size:12px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.box,.icons a,.pl{background:#1d1d1d;border:1px solid #333;box-shadow:0 6px 16px #0008;transition:transform .2s,background .2s}
+.box{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px}
+.box i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#262626;border:1px solid #383838;flex:none}
+.box i img{width:22px}
+.box b{font-size:18px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#778;margin-right:6px}
+.icons{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin:26px 0 20px}
+.icons a{display:grid;place-items:center;width:52px;height:52px;border-radius:14px}
+.icons img{width:23px;height:23px}
+h2{font:700 15px Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:22px}
+.lists{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.pl{width:200px}
+h2{text-align:center}
+.pl{display:block;padding:11px;border-radius:16px}
+.pl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #1db954;background:#fff;margin-bottom:11px}
+.pl b{display:block;font-size:14px;overflow-wrap:anywhere}
+.box:hover,.icons a:hover,.pl:hover{transform:translateY(-3px);background:#262626}
+#cursor{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #fff8;pointer-events:none;z-index:5;translate:-20px -20px;will-change:translate}
+#intro{position:fixed;inset:0;background:#000;z-index:3;font-size:20px}
+dialog{margin:auto;width:min(80vw,420px);aspect-ratio:1;border:0;border-radius:50%;overflow:hidden;background:#222}
+dialog::backdrop{background:#000d}
+@media(max-width:600px){.card{padding:24px 16px}h1{font-size:40px}#avatar{width:88px;height:88px}.info,.lists{grid-template-columns:1fr}}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.5}
+.card{background:#131313d9}
+@media (pointer:fine){
+  *{cursor:none!important}
+  dialog,dialog *{cursor:pointer!important}
+}
+@media (pointer:coarse){
+  #cursor{display:none}
+}
+.info .box i{overflow:hidden}
+.info .box i img{width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<video id="bg" src="achtergrond.mp4" autoplay muted loop playsinline></video>
+<button id="intro">click here</button>
+<main class="card">
+  <header>
+    <button id="avatar"><img src="nahidwin.jpg" alt="Profile avatar"></button>
+    <div>
+      <h1>sam<span class="check">✓</span></h1>
+      <p class="handle">@sxm4k</p>
+      <small>niet gestolen zelf gemaakt</small>
+    </div>
+  </header>
+  <section class="info">
+    <div class="box"><i><img src="gojodcpfp.jpg" alt=""></i><div><b>Sam</b><small><span class="dot"></span>Offline</small></div></div>
+    <div class="box"><i><img src="nederlandwallah.webp" alt=""></i><div><b>Netherlands</b><small id="time"></small></div></div>
+  </section>
+  <nav class="icons" id="icons"></nav>
+  <h2>My playlists</h2>
+  <section class="lists" id="lists"></section>
+</main>
+<dialog id="big"><img src="Icons/ProfilePicture.png" alt="Profile avatar enlarged"></dialog>
+<div id="cursor"></div>
+<script>
+const $ = id => document.getElementById(id);
+const socials = {
+  x: "https://x.com/sxm4k",
+  youtube: "https://www.youtube.com/@sxm4k",
+  spotify: "https://open.spotify.com/user/316gz4vaatvc25jpjmxwhv4p2yeu",
+  twitch: "https://www.twitch.tv/sxm4k",
+};
+for (const [name, url] of Object.entries(socials))
+  $("icons").innerHTML += `<a href="${url}" target="_blank" rel="noopener" aria-label="${name}"><img src="https://cdn.simpleicons.org/${name}/white" alt=""></a>`;
+
+// Zet je covers in de map Icons met deze namen
+const playlists = [
+  ["onb", "Main", 1, "bissacutie.png", "6CdnDpOW1jD78HMAAxM11K?si=9cfe77961d234b72"],
+  ["hmhmhmmm", "R&B", 4, "hmmm.png", "1BIlHAkyumYm9I7NhtBtGI"],
+];
+for (const [title, genre, saves, cover, id] of playlists)
+  $("lists").innerHTML += `<a class="pl" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener"><img src="${cover}" alt="${title}"><b>${title}</b><small>${genre}</small><small>${saves} saves</small></a>`;
+
+function tick() {
+  const now = new Date(), o = { timeZone: "Europe/Amsterdam" };
+  $("time").textContent =
+    now.toLocaleTimeString("en-GB", { ...o, hour: "2-digit", minute: "2-digit" }) + " · " +
+    now.toLocaleDateString("en-GB", { ...o, day: "numeric", month: "short" });
+}
+tick();
+setInterval(tick, 1000);
+
+$("intro").onclick = () => $("intro").remove();
+$("avatar").onclick = () => $("big").showModal();
+$("big").onclick = () => $("big").close();
+
+const card = document.querySelector(".card");
+addEventListener("pointermove", e => {
+    $("cursor").style.translate = `${e.clientX}px ${e.clientY}px`;
+  if (e.pointerType !== "mouse") return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  card.style.transform = `perspective(1200px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+});
+$("intro").onclick = () => {
+  $("intro").remove();
+  const v = $("bg");
+  v.muted = false;
+  v.volume = 0.2;
+  v.play();
+};
+</script>
+</body>
+</html>
